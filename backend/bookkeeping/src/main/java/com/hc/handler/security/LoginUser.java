@@ -1,16 +1,21 @@
 package com.hc.handler.security;
 
+import com.hc.entity.User;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 
-/**
- * @author: 何超
- * @date: 2023-07-10 20:50
- * @description: 登录以后信息
- */
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class LoginUser implements UserDetails {
+
+    private User user;
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return null;
@@ -23,26 +28,26 @@ public class LoginUser implements UserDetails {
 
     @Override
     public String getUsername() {
-        return null;
+        return user.getOpenid();
     }
 
     @Override
     public boolean isAccountNonExpired() {
-        return false;
+        return true;
     }
 
     @Override
     public boolean isAccountNonLocked() {
-        return false;
+        return true;
     }
 
     @Override
     public boolean isCredentialsNonExpired() {
-        return false;
+        return true;
     }
 
     @Override
     public boolean isEnabled() {
-        return false;
+        return true;
     }
 }

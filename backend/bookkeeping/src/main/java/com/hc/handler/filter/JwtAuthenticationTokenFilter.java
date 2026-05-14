@@ -5,12 +5,10 @@ import com.auth0.jwt.JWTVerifier;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.hc.common.constants.Constants;
-import com.hc.common.exception.ServiceException;
-import com.hc.common.lang.HttpCodeEnum;
 import com.hc.config.RedisUtils;
 import com.hc.entity.User;
+import com.hc.handler.security.LoginUser;
 import com.hc.mapper.UserMapper;
-import com.hc.util.JwtUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,9 +42,8 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        String token = request.getHeader("Authentication");
-        logger.info("token" + token);
-        // 判断请求头是否有token
+        String token = request.getHeader("token");
+        logger.info("token: " + token);
         if (!StringUtils.hasText(token)) {
             filterChain.doFilter(request, response);
             return;
@@ -54,32 +51,35 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
 
         String hasToken = redisUtils.getCacheObject(Constants.TOKEN_KEY + token);
         if (!StringUtils.hasText(hasToken)) {
-            throw new ServiceException(HttpCodeEnum.TOKEN_NOT_NULL);
+            filterChain.doFilter(request, response);
+            return;
         }
 
-        // 校验token
         Long id;
         User user;
         try {
-            id = Long.valueOf(JwtUtils.getUserId());
+            id = Long.valueOf(JWT.decode(token).getAudience().get(0));
             user = userMapper.selectById(id);
         } catch (Exception e) {
-            throw new ServiceException(HttpCodeEnum.TOKEN_NOT_NULL);
+            filterChain.doFilter(request, response);
+            return;
         }
 
         if (null == user) {
-            throw new ServiceException(HttpCodeEnum.TOKEN_NOT_NULL);
+            filterChain.doFilter(request, response);
+            return;
         }
 
         try {
             JWTVerifier jwtVerifier = JWT.require(Algorithm.HMAC256(user.getOpenid())).build();
             jwtVerifier.verify(token);
         } catch (JWTVerificationException e) {
-            throw new ServiceException(HttpCodeEnum.TOKEN_NOT_NULL);
+            filterChain.doFilter(request, response);
+            return;
         }
 
-        // 将登录信息存入authenticationToken中
-        UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(user, null, null);
+        LoginUser loginUser = new LoginUser(user);
+        UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(loginUser, null, loginUser.getAuthorities());
         SecurityContextHolder.getContext().setAuthentication(authenticationToken);
 
         filterChain.doFilter(request, response);

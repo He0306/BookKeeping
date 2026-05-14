@@ -22,7 +22,10 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     private static final String[] URL_WHITELIST = {
-            "/auth/**"
+            "/auth/**",
+            "/upload/**",
+            "/message/**",
+            "/categoryBase/**"
     };
 
     @Autowired
@@ -44,8 +47,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         http
                 .csrf().disable()
                 .authorizeRequests()
-                .antMatchers(URL_WHITELIST).authenticated()
-                .anyRequest().permitAll();
+                .antMatchers(URL_WHITELIST).permitAll()
+                .anyRequest().authenticated();
         http.logout().disable();
 
         http.exceptionHandling()

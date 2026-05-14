@@ -32,9 +32,8 @@ spring:
     time-zone: GMT+8  # 时区修改为东8区
   # redis配置
   redis:
-    host: 101.34.43.146
+    host: 127.0.0.1
     port: 6379
-    password: 123456
   # 文件上传控制大小
   servlet:
     multipart:

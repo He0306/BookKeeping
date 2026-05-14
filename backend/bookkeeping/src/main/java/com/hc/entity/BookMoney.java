@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -51,13 +52,13 @@ public class BookMoney implements Serializable {
     private String userName;
 
     @ApiModelProperty("捐款人book_money表id")
-    private Integer userId;
+    private Long userId;
 
     @ApiModelProperty("0-删除，1-正常")
     private String status;
 
     @ApiModelProperty("金额")
-    private Long money;
+    private BigDecimal money;
 
     @ApiModelProperty("记账时间")
     private Date bookTime;
