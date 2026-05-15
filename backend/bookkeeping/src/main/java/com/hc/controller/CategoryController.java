@@ -5,8 +5,8 @@ import com.hc.common.lang.Result;
 import com.hc.entity.Category;
 import com.hc.service.ICategoryService;
 import com.hc.util.SecurityUtils;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,13 +15,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/category")
-@Api(tags = "分类接口")
+@Tag(name = "分类接口")
 public class CategoryController {
 
     @Autowired
     ICategoryService categoryService;
 
-    @ApiOperation(value = "获取账本分类列表")
+    @Operation(summary = "获取账本分类列表")
     @GetMapping("/list")
     public Result list(@RequestParam Long bookId, @RequestParam(required = false) Integer type) {
         LambdaQueryWrapper<Category> wrapper = new LambdaQueryWrapper<>();
@@ -35,7 +35,7 @@ public class CategoryController {
         return Result.success(list);
     }
 
-    @ApiOperation(value = "添加分类")
+    @Operation(summary = "添加分类")
     @PostMapping("/add")
     public Result add(@RequestBody Category category) {
         Long userId = SecurityUtils.getUserId();
@@ -46,7 +46,7 @@ public class CategoryController {
         return Result.success(category);
     }
 
-    @ApiOperation(value = "更新分类")
+    @Operation(summary = "更新分类")
     @PutMapping("/update")
     public Result update(@RequestBody Category category) {
         Long userId = SecurityUtils.getUserId();
@@ -56,7 +56,7 @@ public class CategoryController {
         return Result.success();
     }
 
-    @ApiOperation(value = "删除分类")
+    @Operation(summary = "删除分类")
     @DeleteMapping("/{id}")
     public Result delete(@PathVariable Long id) {
         Category category = categoryService.getById(id);

@@ -6,8 +6,8 @@ import com.hc.common.lang.Result;
 import com.hc.entity.BookMoney;
 import com.hc.service.IBookMoneyService;
 import com.hc.util.SecurityUtils;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +18,7 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/bookMoney")
-@Api(tags = "记账接口")
+@Tag(name = "记账接口")
 public class BookMoneyController {
 
     private static final Logger logger = LoggerFactory.getLogger(BookMoneyController.class);
@@ -26,7 +26,7 @@ public class BookMoneyController {
     @Autowired
     IBookMoneyService bookMoneyService;
 
-    @ApiOperation(value = "添加记账记录")
+    @Operation(summary = "添加记账记录")
     @PostMapping("/add")
     public Result add(@RequestBody BookMoney bookMoney) {
         Long userId = SecurityUtils.getUserId();
@@ -40,7 +40,7 @@ public class BookMoneyController {
         return Result.success(bookMoney);
     }
 
-    @ApiOperation(value = "更新记账记录")
+    @Operation(summary = "更新记账记录")
     @PutMapping("/update")
     public Result update(@RequestBody BookMoney bookMoney) {
         Long userId = SecurityUtils.getUserId();
@@ -50,7 +50,7 @@ public class BookMoneyController {
         return Result.success();
     }
 
-    @ApiOperation(value = "删除记账记录")
+    @Operation(summary = "删除记账记录")
     @DeleteMapping("/{id}")
     public Result delete(@PathVariable Long id) {
         BookMoney bookMoney = bookMoneyService.getById(id);
@@ -61,14 +61,14 @@ public class BookMoneyController {
         return Result.success();
     }
 
-    @ApiOperation(value = "获取记账记录详情")
+    @Operation(summary = "获取记账记录详情")
     @GetMapping("/{id}")
     public Result getDetail(@PathVariable Long id) {
         BookMoney bookMoney = bookMoneyService.getById(id);
         return Result.success(bookMoney);
     }
 
-    @ApiOperation(value = "分页查询账本记账记录")
+    @Operation(summary = "分页查询账本记账记录")
     @GetMapping("/page")
     public Result page(@RequestParam Long bookId,
                        @RequestParam(defaultValue = "1") Integer pageNum,
@@ -99,7 +99,7 @@ public class BookMoneyController {
         return Result.success(result);
     }
 
-    @ApiOperation(value = "获取月度统计")
+    @Operation(summary = "获取月度统计")
     @GetMapping("/monthlyStats")
     public Result monthlyStats(@RequestParam Long bookId,
                                @RequestParam String yearMonth) {
@@ -137,7 +137,7 @@ public class BookMoneyController {
         return Result.success(result);
     }
 
-    @ApiOperation(value = "获取分类统计（按时间范围）")
+    @Operation(summary = "获取分类统计（按时间范围）")
     @GetMapping("/categoryStats")
     public Result categoryStats(@RequestParam Long bookId,
                                 @RequestParam(required = false) String startDate,

@@ -2,8 +2,8 @@ package com.hc.controller;
 
 import com.hc.common.lang.Result;
 import com.hc.service.impl.UploadServiceImpl;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,13 +15,13 @@ import org.springframework.web.multipart.MultipartFile;
  * @description: 图片上传接口
  */
 @RestController
-@Api(tags = "图片上传接口")
+@Tag(name = "图片上传接口")
 public class UploadController {
 
     @Autowired
     UploadServiceImpl uploadService;
 
-    @ApiOperation(value = "图片上传")
+    @Operation(summary = "图片上传")
     @PostMapping("/upload")
     public Result upload(MultipartFile img) {
         String url = uploadService.upload(img);

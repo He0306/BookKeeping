@@ -3,8 +3,7 @@ package com.hc.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -26,31 +25,31 @@ import java.util.Date;
 @NoArgsConstructor
 @Accessors(chain = true)
 @TableName("tb_message")
-@ApiModel(value = "Message对象", description = "")
+@Schema(description = "")
 public class Message implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("自增id")
+    @Schema(description = "自增id")
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
-    @ApiModelProperty("消息")
+    @Schema(description = "消息")
     private String message;
 
-    @ApiModelProperty("1-首页轮播，2-底部技术支持 3-关于我们")
+    @Schema(description = "1-首页轮播，2-底部技术支持 3-关于我们")
     private Long type;
 
-    @ApiModelProperty("启用状态（0-禁用 ，1-启用）")
+    @Schema(description = "启用状态（0-禁用 ，1-启用）")
     private String status;
 
-    @ApiModelProperty("转跳url")
+    @Schema(description = "转跳url")
     private String url;
 
-    @ApiModelProperty("创建时间")
+    @Schema(description = "创建时间")
     private Date createTime;
 
-    @ApiModelProperty("更新时间")
+    @Schema(description = "更新时间")
     private Date updateTime;
 
 

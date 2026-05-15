@@ -7,8 +7,8 @@ import com.hc.entity.BookUser;
 import com.hc.service.IBookService;
 import com.hc.service.IBookUserService;
 import com.hc.util.SecurityUtils;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +19,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/book")
-@Api(tags = "账本接口")
+@Tag(name = "账本接口")
 public class BookController {
 
     private static final Logger logger = LoggerFactory.getLogger(BookController.class);
@@ -30,7 +30,7 @@ public class BookController {
     @Autowired
     IBookUserService bookUserService;
 
-    @ApiOperation(value = "创建账本")
+    @Operation(summary = "创建账本")
     @PostMapping("/create")
     public Result createBook(@RequestBody Book book) {
         Long userId = SecurityUtils.getUserId();
@@ -51,7 +51,7 @@ public class BookController {
         return Result.success(book);
     }
 
-    @ApiOperation(value = "获取我的账本列表")
+    @Operation(summary = "获取我的账本列表")
     @GetMapping("/myList")
     public Result myBookList() {
         Long userId = SecurityUtils.getUserId();
@@ -68,14 +68,14 @@ public class BookController {
         return Result.success(books);
     }
 
-    @ApiOperation(value = "获取账本详情")
+    @Operation(summary = "获取账本详情")
     @GetMapping("/{id}")
     public Result getBookDetail(@PathVariable Long id) {
         Book book = bookService.getById(id);
         return Result.success(book);
     }
 
-    @ApiOperation(value = "更新账本信息")
+    @Operation(summary = "更新账本信息")
     @PutMapping("/update")
     public Result updateBook(@RequestBody Book book) {
         Long userId = SecurityUtils.getUserId();
@@ -85,7 +85,7 @@ public class BookController {
         return Result.success();
     }
 
-    @ApiOperation(value = "删除账本")
+    @Operation(summary = "删除账本")
     @DeleteMapping("/{id}")
     public Result deleteBook(@PathVariable Long id) {
         Book book = bookService.getById(id);
@@ -96,7 +96,7 @@ public class BookController {
         return Result.success();
     }
 
-    @ApiOperation(value = "搜索公开账本")
+    @Operation(summary = "搜索公开账本")
     @GetMapping("/search")
     public Result searchBook(@RequestParam String keyword) {
         LambdaQueryWrapper<Book> wrapper = new LambdaQueryWrapper<>();

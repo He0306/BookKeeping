@@ -3,8 +3,7 @@ package com.hc.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
@@ -19,44 +18,44 @@ import java.util.Date;
 @Data
 @TableName("tb_user")
 @Accessors(chain = true)
-@ApiModel(value = "User对象", description = "用户表（微信）表")
+@Schema(description = "用户表（微信）")
 public class User implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("系统id")
+    @Schema(description = "系统id")
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
-    @ApiModelProperty("用户在当前小程序的唯一标识")
+    @Schema(description = "用户在当前小程序的唯一标识")
     private String openid;
 
-    @ApiModelProperty("用户微信昵称")
+    @Schema(description = "用户微信昵称")
     private String nickName;
 
 
-    @ApiModelProperty("性别，0-未知、1-男性、2-女性")
+    @Schema(description = "性别，0-未知、1-男性、2-女性")
     private Integer gender;
 
-    @ApiModelProperty("手机")
+    @Schema(description = "手机")
     private String tel;
 
-    @ApiModelProperty("默认账本")
+    @Schema(description = "默认账本")
     private String defaultBook;
 
-    @ApiModelProperty("头像地址")
+    @Schema(description = "头像地址")
     private String avatarUrl;
 
-    @ApiModelProperty("登录IP地址")
+    @Schema(description = "登录IP地址")
     private String ipAddress;
 
-    @ApiModelProperty("登录地址")
+    @Schema(description = "登录地址")
     private String ipSource;
 
-    @ApiModelProperty("创建时间")
+    @Schema(description = "创建时间")
     private Date createTime;
 
-    @ApiModelProperty("更新时间")
+    @Schema(description = "更新时间")
     private Date updateTime;
 
 }

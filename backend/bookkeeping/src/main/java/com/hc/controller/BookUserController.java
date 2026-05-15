@@ -7,8 +7,8 @@ import com.hc.entity.User;
 import com.hc.service.IBookUserService;
 import com.hc.service.IUserService;
 import com.hc.util.SecurityUtils;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/bookUser")
-@Api(tags = "账本成员接口")
+@Tag(name = "账本成员接口")
 public class BookUserController {
 
     private static final Logger logger = LoggerFactory.getLogger(BookUserController.class);
@@ -31,7 +31,7 @@ public class BookUserController {
     @Autowired
     IUserService userService;
 
-    @ApiOperation(value = "获取账本成员列表")
+    @Operation(summary = "获取账本成员列表")
     @GetMapping("/list")
     public Result list(@RequestParam Long bookId) {
         LambdaQueryWrapper<BookUser> wrapper = new LambdaQueryWrapper<>();
@@ -48,7 +48,7 @@ public class BookUserController {
         return Result.success(users);
     }
 
-    @ApiOperation(value = "加入账本")
+    @Operation(summary = "加入账本")
     @PostMapping("/join")
     public Result join(@RequestParam Long bookId) {
         Long userId = SecurityUtils.getUserId();
@@ -71,7 +71,7 @@ public class BookUserController {
         return Result.success();
     }
 
-    @ApiOperation(value = "退出账本")
+    @Operation(summary = "退出账本")
     @DeleteMapping("/quit")
     public Result quit(@RequestParam Long bookId) {
         Long userId = SecurityUtils.getUserId();

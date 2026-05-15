@@ -4,8 +4,8 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.hc.common.lang.Result;
 import com.hc.entity.CategoryBase;
 import com.hc.service.ICategoryBaseService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +18,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/categoryBase")
-@Api(tags = "默认分类库接口")
+@Tag(name = "默认分类库接口")
 public class CategoryBaseController {
 
     private static final Logger logger = LoggerFactory.getLogger(CategoryBaseController.class);
@@ -26,7 +26,7 @@ public class CategoryBaseController {
     @Autowired
     ICategoryBaseService categoryBaseService;
 
-    @ApiOperation(value = "获取默认分类列表")
+    @Operation(summary = "获取默认分类列表")
     @GetMapping("/list")
     public Result list(@RequestParam(required = false) Integer type) {
         LambdaQueryWrapper<CategoryBase> wrapper = new LambdaQueryWrapper<>();

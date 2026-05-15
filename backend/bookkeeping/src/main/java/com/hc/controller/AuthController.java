@@ -11,8 +11,9 @@ import com.hc.entity.User;
 import com.hc.service.IUserService;
 import com.hc.util.IpUtils;
 import com.hc.util.JwtUtils;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/auth")
-@Api(tags = "微信登录接口")
+@Tag(name = "微信登录接口")
 public class AuthController {
 
     private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
@@ -43,7 +43,7 @@ public class AuthController {
     @Autowired
     private RedisUtils redisUtils;
 
-    @ApiOperation(value = "微信小程序登录")
+    @Operation(summary = "微信小程序登录")
     @PostMapping("/login")
     public Result login(@RequestParam String code,
                         @RequestParam(required = false) String nickName,

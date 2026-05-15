@@ -4,8 +4,8 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.hc.common.lang.Result;
 import com.hc.entity.Message;
 import com.hc.service.IMessageService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +18,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/message")
-@Api(tags = "消息接口")
+@Tag(name = "消息接口")
 public class MessageController {
 
     private static final Logger logger = LoggerFactory.getLogger(MessageController.class);
@@ -26,7 +26,7 @@ public class MessageController {
     @Autowired
     IMessageService messageService;
 
-    @ApiOperation(value = "根据类型获取消息列表")
+    @Operation(summary = "根据类型获取消息列表")
     @GetMapping("/list")
     public Result list(@RequestParam(required = false) Long type) {
         LambdaQueryWrapper<Message> wrapper = new LambdaQueryWrapper<>();

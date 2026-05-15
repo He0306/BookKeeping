@@ -3,8 +3,7 @@ package com.hc.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -26,43 +25,43 @@ import java.util.Date;
 @NoArgsConstructor
 @Accessors(chain = true)
 @TableName("tb_category")
-@ApiModel(value = "Category对象", description = "分类表")
+@Schema(description = "分类表")
 public class Category implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("系统id")
+    @Schema(description = "系统id")
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
-    @ApiModelProperty("分类名称")
+    @Schema(description = "分类名称")
     private String name;
 
-    @ApiModelProperty("账本id")
+    @Schema(description = "账本id")
     private Long bookId;
 
-    @ApiModelProperty("分类类型（0-收入 1-支出）")
+    @Schema(description = "分类类型（0-收入 1-支出）")
     private String type;
 
-    @ApiModelProperty("启用状态（0-禁用 ，1-启用）")
+    @Schema(description = "启用状态（0-禁用 ，1-启用）")
     private String status;
 
-    @ApiModelProperty("高亮图标url")
+    @Schema(description = "高亮图标url")
     private String weightIcon;
 
-    @ApiModelProperty("分类图标url")
+    @Schema(description = "分类图标url")
     private String icon;
 
-    @ApiModelProperty("创建人")
+    @Schema(description = "创建人")
     private Long createBy;
 
-    @ApiModelProperty("创建时间")
+    @Schema(description = "创建时间")
     private Date createTime;
 
-    @ApiModelProperty("更新人")
+    @Schema(description = "更新人")
     private Long updateBy;
 
-    @ApiModelProperty("更新时间")
+    @Schema(description = "更新时间")
     private Date updateTime;
 
 
